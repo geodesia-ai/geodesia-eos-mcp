@@ -1,0 +1,12 @@
+{
+  "name": "geodesia",
+  "description": "Geodesia EOS: every sentence of an AI answer checked against your documents, on your own server",
+  "owner": { "name": "Geodesia" },
+  "plugins": [
+    {
+      "name": "geodesia-eos",
+      "source": "./plugins/geodesia-eos",
+      "description": "Check answers, actions and documents with your own Geodesia EOS server"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "name": "geodesia-eos",
+  "version": "0.1.0",
+  "description": "Every sentence of an answer checked against your documents by your own Geodesia EOS server: MCP tools and skills",
+  "author": { "name": "Geodesia", "url": "https://www.geodesia.ai" },
+  "homepage": "https://github.com/geodesia-ai/geodesia-eos-mcp",
+  "repository": "https://github.com/geodesia-ai/geodesia-eos-mcp",
+  "license": "Apache-2.0",
+  "keywords": ["mcp", "verification", "rag", "grounding", "citations"],
+  "userConfig": {
+    "eos_url": {
+      "type": "string",
+      "title": "Address of your EOS",
+      "description": "Where your EOS server answers. On the same machine: http://127.0.0.1:8791",
+      "default": "http://127.0.0.1:8791",
+      "required": true
+    },
+    "eos_api_key": {
+      "type": "string",
+      "title": "Key of your EOS",
+      "description": "It starts with eos_ and is in secrets/application.key, in the folder where EOS is installed. It is not the licence token (glc_...) and not the password of the Geodesia website.",
+      "sensitive": true,
+      "required": true
+    },
+    "eos_application": {
+      "type": "string",
+      "title": "Knowledge space",
+      "description": "Where EOS keeps the documents you load. Small letters, figures, dot, _ and -",
+      "default": "default"
+    },
+    "eos_review_key": {
+      "type": "string",
+      "title": "Reviewer key (optional)",
+      "description": "From secrets/reviewer.key. It adds the tool that records your decisions on proposals",
+      "sensitive": true
+    },
+    "eos_admin_key": {
+      "type": "string",
+      "title": "Administrator key (optional)",
+      "description": "From secrets/administrator.key. It adds the tools that undo changes and delete data",
+      "sensitive": true
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "eos": {
+      "command": "python3",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/server/eos_mcp.py"],
+      "env": {
+        "EOS_URL": "${user_config.eos_url}",
+        "EOS_API_KEY": "${user_config.eos_api_key}",
+        "EOS_APPLICATION": "${user_config.eos_application}",
+        "EOS_REVIEW_KEY": "${user_config.eos_review_key}",
+        "EOS_ADMIN_KEY": "${user_config.eos_admin_key}"
+      }
+    }
+  }
+}
