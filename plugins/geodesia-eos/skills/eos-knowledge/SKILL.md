@@ -17,7 +17,7 @@ Everything stays in a knowledge space, the argument `application`. Without it th
    - `documents`: when you already have the text. Give `id`, `title` and all the `passages` in order.
 3. Use a stable `id`, for example the path or the number of the document. **The same id replaces the document that is there.** Before you replace one, look at `list_documents` and tell the user.
 4. A new version of a document: the same `id`, with a new `revision`.
-5. Check with `list_documents`: `passages` must not be 0. If the reply of the load has `passages_erased_before` over 0, that text was deleted on purpose before, and EOS does not put it back in that space: tell the user, and load it in a new space only if they want it back. For a document with tables, open `document_tables` and compare some cells with the original, above all for scans.
+5. Check with `list_documents`: `passages` must not be 0. If the reply of the load has `passages_erased_before` over 0, that text was deleted before and is still missing. EOS 1.15.4 and later put a deleted document back when you load it again: with an older EOS, tell the user to update it, then load the document again. A deleted text that only arrives with a question stays deleted. For a document with tables, open `document_tables` and compare some cells with the original, above all for scans.
 
 In checks, give the same `id` as `source.id` of each passage: that is how EOS connects a passage with its document.
 
