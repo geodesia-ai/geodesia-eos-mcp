@@ -27,7 +27,7 @@ EOS reads every sentence of an answer against the passages you give it. You writ
 |---|---|
 | `can_be_given_as_verified: true` | Give the answer. You can say that EOS checked it against the documents |
 | `REGENERATE` | Repair only the sentences that are `blocked` or `unverified`, using their `cause`, `support` and `suggestion`. Check again with `case_id` and `round` = `next_round`. At most two rewrites |
-| `RETRIEVE` | Run `searches_to_run`, add the passages, start again from step 2 |
+| `RETRIEVE` | Passages are missing. Take the searches from `searches_to_run`, or from `check_context` when there are none, add the passages, start again from step 2 |
 | `ACCEPT`, but `can_be_given_as_verified: false` | Read `why_not`. Tell the user what was not checked |
 | `VERIFY`, `REVIEW` | Give the answer only with a clear note that a person must look at it |
 | `ABSTAIN` | Do not give the answer. Use `safe_answer` if there is one, or say what the documents do not say |

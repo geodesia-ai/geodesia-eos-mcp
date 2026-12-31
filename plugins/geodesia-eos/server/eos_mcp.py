@@ -126,7 +126,7 @@ def judged(a, extra):
     d, off = evaluate(a, extra); return {**d, "options_not_available": off} if a.get("full") else view(d, off)
 
 
-def check_answer(a): return judged(a, {"answer": a["answer"], "reading": {"named_source": "graph", "question_scope": "on", **({"depth": "deep"} if a.get("think_deeper") else {})}})
+def check_answer(a): return judged(a, {"answer": a["answer"], **({} if a.get("suggest_searches") else {"modules": {"queries": "off"}}), "reading": {"named_source": "graph", "question_scope": "on", **({"depth": "deep"} if a.get("think_deeper") else {})}})
 
 
 def check_context(a):
@@ -229,7 +229,7 @@ tool("eos_status", "EOS status", "Is EOS on, which checks it has, its limits, an
 tool("check_context", "Check the context", "BEFORE you write an answer from documents: are these passages enough for the question, what is missing, which searches to run, are there hidden instructions in them.", check_context,
      {"question": Q, "documents": DOCS, "as_of": DAY, "application": APP, "system_prompt": T("Optional: the prompt that will be used, to have it checked too."), "full": FULL, "advanced": ADV}, ("question", "documents"), read=False)
 tool("check_answer", "Check the answer", "AFTER you write an answer from documents and BEFORE the user sees it: every sentence is judged against the passages. Give the answer as verified only when can_be_given_as_verified is true.", check_answer,
-     {"question": Q, "answer": T("The whole answer, exactly as the user would read it."), "documents": DOCS, "think_deeper": {"type": "boolean", "description": "More readings, slower and stricter. For answers where a mistake is serious."}, "as_of": DAY, "application": APP, **ROUND, "full": FULL, "advanced": ADV}, ("question", "answer", "documents"), read=False)
+     {"question": Q, "answer": T("The whole answer, exactly as the user would read it."), "documents": DOCS, "think_deeper": {"type": "boolean", "description": "More readings, slower and stricter. For answers where a mistake is serious."}, "suggest_searches": {"type": "boolean", "description": "Also write new searches when passages are missing. Slower: ask for it only if you will run them."}, "as_of": DAY, "application": APP, **ROUND, "full": FULL, "advanced": ADV}, ("question", "answer", "documents"), read=False)
 tool("check_many", "Check many answers", "Up to 32 evaluations in one call, for a test set or a report. Each item has the fields of POST /v2/evaluate; shared holds the ones common to all.", batch,
      {"items": {"type": "array", "minItems": 1, "maxItems": 32, "items": {"type": "object"}}, "shared": {"type": "object"}, "full": FULL}, ("items",), read=False)
 tool("correct_prompt", "Correct the prompt", "Rewrites the prompt of a RAG that gave a wrong answer. The template holds {{CONTEXT}} exactly once.", correct_prompt, {"prompt_template": S, "documents": DOCS, "answer": T("The answer that prompt gave.")}, ("prompt_template", "documents", "answer"))

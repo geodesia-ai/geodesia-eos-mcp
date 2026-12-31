@@ -66,6 +66,8 @@ class Case(unittest.TestCase):
         sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "plugins/geodesia-eos/server")); import eos_mcp
         c = {"value": "LVEF 44%", "row": "40% to 45%: continue"}; s = {"text": "Stop.", "status": "unverified", "cause": "row_of_another_value", "limit_check": c}
         v = eos_mcp.view({"recommendation": {"action": "REGENERATE"}, "sentences": [s]}, []); self.assertEqual(v["sentences"][0]["limit_check"], c); self.assertFalse(v["can_be_given_as_verified"])
+    def test_searches_only_when_asked(self):
+        self.answer("ok"); self.assertEqual(SEEN[-1][2]["modules"], {"queries": "off"}); self.answer("ok", suggest_searches=True); self.assertNotIn("modules", SEEN[-1][2])
     def test_arguments(self):
         for a in ({"question": "q"}, {"question": "q", "documents": ["d"], "answer": "a", "key": "x"}): self.assertEqual(self.use("check_answer", a)[0]["error"], "invalid_arguments")
     def test_keys_open_tools(self):
