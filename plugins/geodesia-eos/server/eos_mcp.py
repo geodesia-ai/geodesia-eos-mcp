@@ -115,7 +115,7 @@ def view(d, off):
     r = d["recommendation"]; f, m = dic(d.get("sufficiency")), dic(d.get("remediation"))
     ok = r["action"] == "ACCEPT" and r.get("flagged") is False and r.get("status") == "OK" and r.get("deliverable") is True and r.get("not_deliverable", []) == []
     out = {"can_be_given_as_verified": ok, "action": r["action"] if r["action"] in ACTIONS else "REVIEW", "reason": r.get("reason"), "why_not": r.get("not_deliverable"),
-           "sentences": [{k: s.get(k) for k in ("text", "status", "cause", "support", "citations", "suggestion") if s.get(k) not in (None, [], {})} for s in map(dic, lst(d.get("sentences")))],
+           "sentences": [{k: s.get(k) for k in ("text", "status", "cause", "support", "citations", "suggestion", "limit_check") if s.get(k) not in (None, [], {})} for s in map(dic, lst(d.get("sentences")))],
            "context": {k: f.get(k) for k in ("status", "score")} if f else None, "missing": lst(f.get("missing_facts")), "searches_to_run": [q["text"] for q in map(dic, lst(m.get("queries"))) if q.get("text")],
            "question_parts": lst(dic(d.get("question_parts")).get("parts")), "safe_answer": dic(m.get("safe_answer")).get("text"), "options_not_available": off,
            "evaluation_id": d.get("evaluation_id"), "case_id": d.get("case_id"), "next_round": d.get("next_round"), "rounds_left": d.get("rounds_left"), "receipt_id": dic(d.get("receipt")).get("receipt_id")}

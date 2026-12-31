@@ -62,6 +62,10 @@ class Case(unittest.TestCase):
         v, bad = self.use("check_answer", {"question": "q", "documents": [], "answer": "a"}); self.assertEqual((bad, v["error"]), (True, "no_documents"))
     def test_busy_then_ok(self): STATE["busy"] = 1; self.assertTrue(self.answer("busy")[0]["can_be_given_as_verified"])
     def test_an_option_that_is_missing_is_said(self): self.assertEqual(self.answer("old", think_deeper=True)[0]["options_not_available"], ["depth"])
+    def test_the_row_of_the_table_is_given(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "plugins/geodesia-eos/server")); import eos_mcp
+        c = {"value": "LVEF 44%", "row": "40% to 45%: continue"}; s = {"text": "Stop.", "status": "unverified", "cause": "row_of_another_value", "limit_check": c}
+        v = eos_mcp.view({"recommendation": {"action": "REGENERATE"}, "sentences": [s]}, []); self.assertEqual(v["sentences"][0]["limit_check"], c); self.assertFalse(v["can_be_given_as_verified"])
     def test_arguments(self):
         for a in ({"question": "q"}, {"question": "q", "documents": ["d"], "answer": "a", "key": "x"}): self.assertEqual(self.use("check_answer", a)[0]["error"], "invalid_arguments")
     def test_keys_open_tools(self):

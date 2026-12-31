@@ -40,7 +40,9 @@ Sentences:
 | `verified` | The passages support it |
 | `blocked` with `contradicts_context` | The passages say something else |
 | `blocked` with `not_in_context` | It is not in the passages. It can be true, but nothing here proves it |
-| `unverified` | EOS could not decide |
+| `unverified` with `row_of_another_value` | The sentence follows another row of a table with limits. `limit_check.row` has the row for the value in the question: write the sentence again from that row |
+| `unverified` with `row_not_unique` | EOS could not settle which row of the table applies. Read `limit_check.message`, check the original table and ask the user for the detail that is missing. Do not choose a row yourself |
+| `unverified` with another cause | EOS could not decide |
 
 After a rewrite, call `send_feedback` with `kind: regeneration_outcome`, the `evaluation_id` and `accepted_by_client`.
 

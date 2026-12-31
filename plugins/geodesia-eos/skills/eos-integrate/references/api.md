@@ -50,7 +50,7 @@ Reply, the parts to read:
 |---|---|
 | `recommendation.action` | `ACCEPT`, `RETRIEVE`, `REGENERATE`, `VERIFY`, `REVIEW`, `ABSTAIN` |
 | `recommendation.status`, `.flagged`, `.deliverable`, `.not_deliverable`, `.reason` | See the rule for delivery in the skill |
-| `sentences[]` | `text`, `status` (`verified`, `blocked`, `unverified`), `cause` (`contradicts_context`, `not_in_context`, ...), `support`, `citations`, `suggestion` |
+| `sentences[]` | `text`, `status` (`verified`, `blocked`, `unverified`), `cause` (`contradicts_context`, `not_in_context`, `row_of_another_value`, `row_not_unique`, ...), `support`, `citations`, `suggestion`. With the two causes about rows, `limit_check` has `value`, `message` and, when known, `row`: the row of the table that applies. From EOS 1.15.5 |
 | `sufficiency` | `status`, `score`, `missing_facts` |
 | `question_parts.parts[]` | Parts of the question, with `state`: `answered`, `unanswered`, `not_in_sources` |
 | `remediation` | `queries[].text` (searches to run), `safe_answer.text` |
