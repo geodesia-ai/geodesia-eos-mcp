@@ -1,6 +1,6 @@
 {
   "name": "geodesia-eos",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Every sentence of an answer checked against your documents by your own Geodesia EOS server: MCP tools and skills",
   "author": { "name": "Geodesia", "url": "https://www.geodesia.ai" },
   "homepage": "https://github.com/geodesia-ai/geodesia-eos-mcp",

@@ -12,7 +12,7 @@ import base64, getpass, ipaddress, json, os, re, shutil, subprocess, sys, thread
 from datetime import datetime, timezone
 from pathlib import Path
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 NAME = "geodesia-eos"
 CONFIG = Path(os.environ.get("EOS_CONFIG") or Path.home() / ".config/geodesia-eos/config.json")
 PROTOCOLS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
